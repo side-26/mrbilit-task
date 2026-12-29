@@ -1,0 +1,37 @@
+:root {
+  --brand: var(--primitive-blue-500);
+  --primary: var(--primitive-blue-700);
+  --primary-foreground: var(--primitive-white);
+  --primary-hover: var(--primitive-blue-800);
+  --primary-active: var(--primitive-blue-900);
+  --ring: var(--primitive-blue-700);
+  --gray: var(--primitive-slate-700);
+  --gray-foreground: var(--primitive-white);
+  --gray-hover: var(--primitive-slate-800);
+  --gray-active: var(--primitive-slate-900);
+  --background: var(--primitive-slate-50);
+  --foreground: var(--primitive-slate-900);
+  --card: var(--primitive-white);
+  --card-foreground: var(--primitive-slate-900);
+  --popover: var(--primitive-white);
+  --popover-foreground: var(--primitive-slate-900);
+  --secondary: var(--primitive-slate-100);
+  --secondary-foreground: var(--primitive-slate-700);
+  --muted: var(--primitive-slate-50);
+  --muted-foreground: var(--primitive-slate-600);
+  --accent: var(--primitive-blue-50);
+  --accent-foreground: var(--primitive-blue-800);
+  --border: var(--primitive-slate-200);
+  --input: var(--primitive-slate-500);
+  --overlay: var(--primitive-navy-alpha-45);
+  --destructive: var(--primitive-red-700);
+  --destructive-foreground: var(--primitive-white);
+  --error: var(--primitive-red-700);
+  --success: var(--primitive-green-700);
+  --success-foreground: var(--primitive-white);
+  --warning: var(--primitive-amber-300);
+  --warning-foreground: var(--primitive-amber-800);
+  --disabled: var(--primitive-slate-100);
+  --disabled-foreground: var(--primitive-slate-600);
+  --font-primary: var(--primitive-font-stack);
+}

@@ -1,0 +1,33 @@
+@reference "../../styles/tailwind.config.css";
+@layer components.base {
+  :where(.bar) {
+    @apply tw:bg-card tw:border-b tw:border-border;
+  }
+  :where(.row) {
+    @apply tw:mx-auto tw:max-w-6xl tw:flex tw:items-center tw:gap-4 tw:px-4 tw:h-18 tw:md:px-8 tw:md:h-20;
+  }
+  :where(.row strong) {
+    @apply tw:font-extrabold tw:text-xl tw:text-primary;
+  }
+  :where(.row time) {
+    @apply tw:ms-auto tw:text-muted-foreground tw:text-sm;
+  }
+  :where(.main) {
+    @apply tw:mx-auto tw:max-w-6xl tw:px-4 tw:pt-6 tw:md:px-8 tw:md:pt-12 tw:lg:pt-16;
+  }
+  :where(.hero) {
+    @apply tw:flex tw:flex-col-reverse tw:gap-6 tw:items-start tw:bg-primary-active tw:text-primary-foreground tw:p-6 tw:rounded-3xl tw:md:flex-row tw:md:items-center tw:md:justify-between tw:md:p-12 tw:lg:p-16;
+  }
+  :where(.hero h1) {
+    @apply tw:text-3xl tw:font-extrabold tw:my-4 tw:md:text-4xl tw:lg:text-5xl;
+  }
+  :where(.hero p) {
+    @apply tw:leading-8;
+  }
+  :where(.train) {
+    @apply tw:size-24 tw:md:size-40 tw:lg:size-48 tw:text-primary-foreground;
+  }
+  :where(.label) {
+    @apply tw:flex tw:gap-2 tw:items-center tw:text-warning tw:text-sm;
+  }
+}

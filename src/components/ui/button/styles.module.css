@@ -1,0 +1,52 @@
+@reference "../../../styles/tailwind.config.css";
+@layer components.base {
+  :where(.root) {
+    @apply tw:inline-flex tw:justify-center tw:items-center tw:gap-2 tw:min-h-11 tw:min-w-11 tw:px-4 tw:rounded-xl tw:border tw:font-medium tw:transition-colors tw:motion-reduce:transition-none;
+  }
+}
+@layer components.variants {
+  :where(.root[data-color='primary'][data-variant='fill']) {
+    @apply tw:border-primary tw:text-primary-foreground tw:bg-primary;
+  }
+  :where(.root[data-color='primary'][data-variant='outlined']) {
+    @apply tw:border-primary tw:text-primary tw:bg-card;
+  }
+  :where(.root[data-color='gray'][data-variant='fill']) {
+    @apply tw:border-gray tw:text-gray-foreground tw:bg-gray;
+  }
+  :where(.root[data-color='gray'][data-variant='outlined']) {
+    @apply tw:border-gray tw:text-gray tw:bg-card;
+  }
+}
+@layer components.states {
+  :where(.root:focus-visible) {
+    @apply tw:outline-2 tw:outline-offset-2 tw:outline-ring;
+  }
+  :where(.root:is(:disabled, [aria-disabled='true'], [data-disabled])) {
+    @apply tw:bg-disabled tw:text-disabled-foreground tw:border-disabled tw:cursor-not-allowed tw:pointer-events-none;
+  }
+  :where(.root[data-color='primary'][data-variant='fill']:hover) {
+    @apply tw:border-primary tw:text-primary-foreground tw:bg-primary-hover;
+  }
+  :where(.root[data-color='primary'][data-variant='fill']:active) {
+    @apply tw:border-primary tw:text-primary-foreground tw:bg-primary-active;
+  }
+  :where(.root[data-color='primary'][data-variant='outlined']:hover) {
+    @apply tw:border-primary tw:text-primary-foreground tw:bg-primary-hover;
+  }
+  :where(.root[data-color='primary'][data-variant='outlined']:active) {
+    @apply tw:border-primary tw:text-primary-foreground tw:bg-primary-active;
+  }
+  :where(.root[data-color='gray'][data-variant='fill']:hover) {
+    @apply tw:border-gray tw:text-gray-foreground tw:bg-gray-hover;
+  }
+  :where(.root[data-color='gray'][data-variant='fill']:active) {
+    @apply tw:border-gray tw:text-gray-foreground tw:bg-gray-active;
+  }
+  :where(.root[data-color='gray'][data-variant='outlined']:hover) {
+    @apply tw:border-gray tw:text-gray-foreground tw:bg-gray-hover;
+  }
+  :where(.root[data-color='gray'][data-variant='outlined']:active) {
+    @apply tw:border-gray tw:text-gray-foreground tw:bg-gray-active;
+  }
+}

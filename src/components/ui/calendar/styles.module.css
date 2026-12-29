@@ -1,0 +1,32 @@
+@reference "../../../styles/tailwind.config.css";
+@layer components.base {
+  :where(.root) {
+    @apply tw:relative tw:w-fit tw:text-sm;
+  }
+  :where(.root button) {
+    @apply tw:size-[min(2.75rem,calc((100vw-3rem)/7))] tw:md:size-11 tw:rounded-lg tw:pointer-events-auto;
+  }
+  :where(.root svg) {
+    @apply tw:size-5 tw:fill-primary tw:mx-auto tw:rotate-180;
+  }
+  :where(.root th) {
+    @apply tw:font-medium tw:text-muted-foreground;
+  }
+}
+@layer components.states {
+  :where(.root :global(.rdp-nav)) {
+    @apply tw:absolute tw:top-0 tw:inset-x-0 tw:flex tw:justify-between tw:pointer-events-none;
+  }
+  :where(.root :global(.rdp-month_caption)) {
+    @apply tw:text-center tw:leading-11 tw:font-bold;
+  }
+  :where(.root button:hover:enabled) {
+    @apply tw:bg-accent tw:text-accent-foreground;
+  }
+  :where(.root button:disabled) {
+    @apply tw:text-disabled-foreground tw:cursor-not-allowed;
+  }
+  :where(.root :global(.rdp-selected) button) {
+    @apply tw:bg-primary tw:text-primary-foreground;
+  }
+}

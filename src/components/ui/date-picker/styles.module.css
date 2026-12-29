@@ -1,0 +1,6 @@
+@reference "../../../styles/tailwind.config.css";
+@layer components.base {
+  :where(.root) {
+    @apply tw:justify-between tw:w-full tw:tabular-nums;
+  }
+}

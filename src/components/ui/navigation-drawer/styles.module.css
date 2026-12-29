@@ -1,0 +1,12 @@
+@reference "../../../styles/tailwind.config.css";
+@layer components.base {
+  :where(.header) {
+    @apply tw:flex tw:items-center tw:justify-between tw:font-bold tw:mb-6;
+  }
+  :where(.root) {
+    @apply tw:grid tw:gap-3;
+  }
+  :where(.root a) {
+    @apply tw:flex tw:items-center tw:min-h-11 tw:rounded-xl tw:px-3 tw:hover:bg-accent;
+  }
+}

@@ -1,0 +1,6 @@
+@reference "../../../styles/tailwind.config.css";
+@layer components.base {
+  :where(.Label) {
+    @apply tw:text-sm tw:font-medium;
+  }
+}

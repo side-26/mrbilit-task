@@ -1,0 +1,100 @@
+@font-face {
+  font-family: 'IRANYekan Fallback';
+  src: local('DejaVu Sans'), local('DejaVuSans');
+  font-weight: 300;
+  font-style: normal;
+  size-adjust: 97.3%;
+  ascent-override: 121.46%;
+  descent-override: 56.06%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IRANYekan Noto Fallback';
+  src: local('Noto Sans Arabic Regular'), local('NotoSansArabic-Regular');
+  font-weight: 300;
+  font-style: normal;
+  size-adjust: 108.77%;
+  ascent-override: 108.65%;
+  descent-override: 50.15%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IRANYekan Fallback';
+  src: local('DejaVu Sans'), local('DejaVuSans');
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 97.56%;
+  ascent-override: 121.13%;
+  descent-override: 55.91%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IRANYekan Noto Fallback';
+  src: local('Noto Sans Arabic Regular'), local('NotoSansArabic-Regular');
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 109.08%;
+  ascent-override: 108.34%;
+  descent-override: 50.01%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IRANYekan Fallback';
+  src: local('DejaVu Sans'), local('DejaVuSans');
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 98.03%;
+  ascent-override: 120.56%;
+  descent-override: 55.64%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IRANYekan Noto Fallback';
+  src: local('Noto Sans Arabic Regular'), local('NotoSansArabic-Regular');
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 109.66%;
+  ascent-override: 107.77%;
+  descent-override: 49.74%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IRANYekan Fallback';
+  src: local('DejaVu Sans Bold'), local('DejaVuSans-Bold');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 82.16%;
+  ascent-override: 116.18%;
+  descent-override: 55.32%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IRANYekan Noto Fallback';
+  src: local('Noto Sans Arabic Bold'), local('NotoSansArabic-Bold');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 96.63%;
+  ascent-override: 98.78%;
+  descent-override: 47.04%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IRANYekan Fallback';
+  src: local('DejaVu Sans Bold'), local('DejaVuSans-Bold');
+  font-weight: 800;
+  font-style: normal;
+  size-adjust: 84.19%;
+  ascent-override: 140.37%;
+  descent-override: 64.79%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'IRANYekan Noto Fallback';
+  src: local('Noto Sans Arabic Bold'), local('NotoSansArabic-Bold');
+  font-weight: 800;
+  font-style: normal;
+  size-adjust: 100.21%;
+  ascent-override: 117.94%;
+  descent-override: 54.43%;
+  line-gap-override: 0%;
+}

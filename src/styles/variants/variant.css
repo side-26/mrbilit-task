@@ -1,0 +1,1 @@
+@custom-variant unavailable (&:where(:disabled,[aria-disabled="true"],[data-disabled]));

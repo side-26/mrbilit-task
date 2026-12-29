@@ -1,0 +1,39 @@
+@layer theme, base, ui-sdk, components, utilities;
+@layer components.base, components.variants, components.states;
+@import './tailwind.config.css';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './variants/primitive.css';
+@import './variants/semantic.css';
+@import './variants/variant.css';
+@import './font-fallbacks.css';
+
+@layer base {
+  html {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    font-synthesis: none;
+  }
+  :where(body) {
+    @apply tw:bg-background tw:text-foreground;
+  }
+  :where(button, input, select, textarea) {
+    font-family: inherit;
+  }
+  :where(button, [role='button']):where(:not(:disabled, [aria-disabled='true'], [data-disabled])) {
+    cursor: pointer;
+  }
+}
+@layer base {
+  :where(:focus-visible) {
+    @apply tw:outline-2 tw:outline-offset-2 tw:outline-ring;
+  }
+}
+@layer base {
+  :where(button:enabled:hover) {
+    cursor: pointer;
+  }
+  :where(button:disabled) {
+    cursor: not-allowed;
+  }
+}

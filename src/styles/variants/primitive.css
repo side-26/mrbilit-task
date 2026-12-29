@@ -1,0 +1,23 @@
+:root {
+  --primitive-white: #ffffff;
+  --primitive-blue-50: #e8f1fa;
+  --primitive-blue-500: #0f84fa;
+  --primitive-blue-700: #0b5fb3;
+  --primitive-blue-800: #0d4680;
+  --primitive-blue-900: #093866;
+  --primitive-slate-50: #f0f3f7;
+  --primitive-slate-100: #e1e7ed;
+  --primitive-slate-200: #d4dde6;
+  --primitive-slate-500: #75828f;
+  --primitive-slate-600: #526170;
+  --primitive-slate-700: #3d464f;
+  --primitive-slate-800: #303841;
+  --primitive-slate-900: #202831;
+  --primitive-red-700: #a53123;
+  --primitive-green-700: #09694e;
+  --primitive-amber-300: #ffda73;
+  --primitive-amber-800: #705200;
+  --primitive-navy-alpha-45: rgb(13 35 58 / 45%);
+  --primitive-font-stack:
+    'IRANYekan App', 'IRANYekan Fallback', 'IRANYekan Noto Fallback', Tahoma, Arial, sans-serif;
+}

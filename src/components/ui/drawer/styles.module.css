@@ -1,0 +1,37 @@
+@reference "../../../styles/tailwind.config.css";
+@layer components.base {
+  :where(.backdrop) {
+    @apply tw:fixed tw:inset-0 tw:z-40 tw:bg-overlay;
+  }
+  :where(.handle) {
+    @apply tw:grid tw:gap-2;
+  }
+  :where(.content) {
+    @apply tw:fixed tw:right-0 tw:inset-y-0 tw:w-80 tw:max-w-[90vw] tw:overflow-auto tw:bg-card tw:z-50 tw:p-5;
+  }
+  :where(.body) {
+    @apply tw:grid tw:gap-3;
+  }
+  :where(.content[data-swipe-direction='left']) {
+    @apply tw:left-0 tw:right-auto;
+  }
+  :where(.content[data-swipe-direction='down']) {
+    @apply tw:top-auto tw:w-full tw:max-w-full;
+  }
+  :where(.content[data-swipe-direction='up']) {
+    @apply tw:bottom-auto tw:w-full tw:max-w-full;
+  }
+
+  :where(.header) {
+    @apply tw:grid tw:gap-2;
+  }
+  :where(.footer) {
+    @apply tw:grid tw:gap-2;
+  }
+  :where(.title) {
+    @apply tw:grid tw:gap-2;
+  }
+  :where(.description) {
+    @apply tw:grid tw:gap-2;
+  }
+}

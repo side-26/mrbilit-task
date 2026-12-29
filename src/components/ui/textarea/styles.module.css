@@ -1,0 +1,6 @@
+@reference "../../../styles/tailwind.config.css";
+@layer components.base {
+  :where(.Textarea) {
+    @apply tw:rounded-xl tw:bg-card tw:border tw:border-input tw:px-3 tw:min-w-0 tw:min-h-11 tw:w-full tw:invalid:border-error tw:aria-invalid:border-error tw:disabled:bg-disabled;
+  }
+}
