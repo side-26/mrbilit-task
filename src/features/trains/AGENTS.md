@@ -1,3 +1,3 @@
 # trains
 
-Phase 01 placeholders only. Future hooks call APIs then services then customFetcher. Remove exact Vitest exclusions when real tests exist.
+Hooks own exact attempt keys, cancellation and stable select. APIs validate, services call customFetcher. Keep domain transformations pure. Test races and the noon boundary.

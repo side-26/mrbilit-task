@@ -1,39 +1,37 @@
 import styles from './styles.module.css';
-import { TrainFront, Menu, Ticket } from 'lucide-react';
-import { NavigationDrawer } from '@/components/ui/navigation-drawer';
-import { Button } from '@/components/ui/button';
-import { JalaliDate } from '@/components/ui/jalali-date';
+import { CalendarDays } from 'lucide-react';
 import { useState } from 'react';
+import { JalaliDate } from '@/components/ui/jalali-date';
+import { useTrainSearch } from '@/features/trains/trains.hooks';
+import { SearchForm } from './components/search-form';
+import { TrainResults } from './components/train-results';
 export function TrainSearch() {
+  const state = useTrainSearch();
   const [today] = useState(() => new Date());
   return (
     <>
       <header className={styles.bar}>
         <div className={styles.row}>
-          <NavigationDrawer
-            title="فهرست"
-            trigger={
-              <Button aria-label="فهرست" variant="outlined">
-                <Menu />
-              </Button>
-            }
-          >
-            <a href="#train">بلیط قطار</a>
-          </NavigationDrawer>
-          <strong>مستربلیط</strong>
-          <JalaliDate date={today} as="time" />
+          <strong>
+            <img src="/favicon/favicon.svg" alt="" width="36" height="36" />
+            مستربلیط
+          </strong>
+          <span>
+            <CalendarDays aria-hidden size={18} /> امروز، <JalaliDate as="time" date={today} />
+          </span>
         </div>
       </header>
-      <main id="train" className={styles.main}>
+      <main>
         <div className={styles.hero}>
-          <div>
-            <span className={styles.label}>
-              <Ticket /> سفر با قطار
-            </span>
-            <h1>خرید بلیط قطار</h1>
-            <p>جستجوی بلیط قطار به‌زودی در دسترس خواهد بود.</p>
+          <img alt="" src="/imgs/rail.webp" fetchPriority="high" />
+          <div className={styles.copy}>
+            <h1>جستجوی بلیط قطار</h1>
+            <p>مسیر و تاریخ سفرتان را انتخاب کنید.</p>
           </div>
-          <TrainFront className={styles.train} strokeWidth={1.2} aria-hidden />
+        </div>
+        <div className={styles.body}>
+          <SearchForm submit={state.submit} />
+          <TrainResults state={state} />
         </div>
       </main>
     </>

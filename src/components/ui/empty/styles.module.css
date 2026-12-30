@@ -1,4 +1,4 @@
-@reference "../../../styles/tailwind.config.css";
+@reference "../../../assets/styles/tailwind.config.css";
 @layer components.base {
   :where(.Empty) {
     @apply tw:grid tw:justify-items-center tw:text-center tw:gap-4 tw:py-8;

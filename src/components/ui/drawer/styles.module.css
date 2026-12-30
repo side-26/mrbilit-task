@@ -1,4 +1,4 @@
-@reference "../../../styles/tailwind.config.css";
+@reference "../../../assets/styles/tailwind.config.css";
 @layer components.base {
   :where(.backdrop) {
     @apply tw:fixed tw:inset-0 tw:z-40 tw:bg-overlay;

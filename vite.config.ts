@@ -17,7 +17,7 @@ const projectFonts = Font.vite({
   reduceMins: false,
   emptyCacheDir: false,
 });
-import { defineConfig, configDefaults } from 'vitest/config';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwind from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
@@ -37,11 +37,4 @@ export default defineConfig({
   ],
   server: { port: 3000, strictPort: true },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  test: {
-    exclude: [
-      ...configDefaults.exclude,
-      'src/features/trains/trains.unit.test.ts',
-      'src/features/trains/trains.integration.test.ts',
-    ],
-  },
 });

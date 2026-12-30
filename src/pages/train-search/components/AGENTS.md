@@ -1,3 +1,3 @@
 # components
 
-Train landing view only. Use shared UI and page components. Verify mobile RTL without starting requests.
+Compose train UI and shared controls. Use submitted snapshots for result labels. Test RTL and keep the form interactive.

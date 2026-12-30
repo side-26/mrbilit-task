@@ -1,3 +1,3 @@
-# train-search
+# page
 
-Train landing view only. Use shared UI and page components. Verify mobile RTL without starting requests.
+Compose shared UI with the train page contract. Keep network calls in feature services. Check RTL at 360, 768 and 1280px and run pnpm test.

@@ -1,3 +1,3 @@
 # Project
 
-Use pnpm and the locked versions. Keep the page independent from the train skeleton. Verify lint, format:check, test and build.
+Use pnpm with the frozen lockfile. Verify lint, format:check, test and build. Keep the train search explicit.

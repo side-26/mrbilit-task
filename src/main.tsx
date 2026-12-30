@@ -1,5 +1,5 @@
-import './styles/globals.css';
-import './styles/fonts';
+import './assets/styles/globals.css';
+import './assets/styles/fonts';
 import './lib/env';
 import { createRoot } from 'react-dom/client';
 import { App } from './app';

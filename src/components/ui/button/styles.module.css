@@ -1,4 +1,4 @@
-@reference "../../../styles/tailwind.config.css";
+@reference "../../../assets/styles/tailwind.config.css";
 @layer components.base {
   :where(.root) {
     @apply tw:inline-flex tw:justify-center tw:items-center tw:gap-2 tw:min-h-11 tw:min-w-11 tw:px-4 tw:rounded-xl tw:border tw:font-medium tw:transition-colors tw:motion-reduce:transition-none;

@@ -1,4 +1,4 @@
-@reference "../../../styles/tailwind.config.css";
+@reference "../../../assets/styles/tailwind.config.css";
 @layer components.base {
   :where(.root) {
     @apply tw:size-5 tw:motion-safe:animate-spin;

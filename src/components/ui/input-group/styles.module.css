@@ -1,4 +1,4 @@
-@reference "../../../styles/tailwind.config.css";
+@reference "../../../assets/styles/tailwind.config.css";
 @layer components.base {
   :where(.InputGroup) {
     @apply tw:flex tw:items-center tw:flex-wrap tw:border tw:border-input tw:rounded-xl tw:px-2 tw:gap-2 tw:has-aria-invalid:border-error tw:has-disabled:bg-disabled tw:focus-within:outline-2 tw:focus-within:outline-ring tw:focus-within:outline-offset-2;

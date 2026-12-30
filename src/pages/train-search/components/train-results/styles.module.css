@@ -1,0 +1,42 @@
+@reference "../../../../assets/styles/tailwind.config.css";
+@layer components.variants {
+  :where(.prompt) {
+    @apply tw:mt-6 tw:md:mt-12 tw:gap-2 tw:text-muted-foreground;
+  }
+  :where(.prompt h3) {
+    @apply tw:text-base tw:font-bold tw:text-gray tw:md:text-lg;
+  }
+  :where(.line) {
+    @apply tw:flex tw:items-center tw:gap-4 tw:text-primary tw:mb-2;
+  }
+  :where(.line svg) {
+    @apply tw:-rotate-12;
+  }
+  :where(.line::before, .line::after) {
+    @apply tw:content-[''] tw:w-16 tw:border-t tw:border-dashed tw:border-input;
+  }
+  :where(.results) {
+    @apply tw:grid tw:grid-cols-1 tw:gap-5 tw:mt-8 tw:md:mt-10;
+  }
+  :where(.summary) {
+    @apply tw:flex tw:flex-wrap tw:items-center tw:gap-x-4 tw:gap-y-2;
+  }
+  :where(.summary h2) {
+    @apply tw:flex tw:items-center tw:gap-2 tw:font-extrabold tw:text-lg tw:md:text-xl;
+  }
+  :where(.summary svg) {
+    @apply tw:text-primary;
+  }
+  :where(.summary time) {
+    @apply tw:text-sm tw:text-muted-foreground tw:border-s tw:border-input tw:ps-4;
+  }
+  :where(.summary output) {
+    @apply tw:ms-auto tw:text-primary tw:font-medium tw:text-sm;
+  }
+  :where(.list) {
+    @apply tw:grid tw:gap-4 tw:min-w-0;
+  }
+  :where(.results [role='alert'] svg) {
+    @apply tw:text-error;
+  }
+}

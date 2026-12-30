@@ -1,0 +1,39 @@
+@reference "../../../../assets/styles/tailwind.config.css";
+@layer components.variants {
+  :where(.panel) {
+    @apply tw:p-5 tw:rounded-2xl tw:shadow-lg tw:shadow-overlay/15 tw:md:p-7 tw:lg:p-8;
+  }
+  :where(.fields) {
+    @apply tw:grid tw:gap-4 tw:md:grid-cols-2 tw:lg:grid-cols-[1fr_1fr_1fr_0.78fr] tw:lg:gap-5;
+  }
+  :where(.fields label) {
+    @apply tw:font-bold tw:text-gray;
+  }
+  :where(.fields > div) {
+    @apply tw:min-w-0 tw:content-start;
+  }
+  :where(.city) {
+    @apply tw:relative tw:flex tw:items-center;
+  }
+  :where(.city svg) {
+    @apply tw:absolute tw:pointer-events-none tw:text-primary tw:start-4;
+  }
+  :where(.city svg:last-child) {
+    @apply tw:start-auto tw:end-4 tw:text-muted-foreground;
+  }
+  :where(.city select) {
+    @apply tw:cursor-pointer tw:appearance-none tw:w-full tw:rounded-xl tw:px-11 tw:h-13 tw:border tw:border-border tw:bg-card tw:text-foreground tw:font-medium tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-primary tw:aria-invalid:border-error tw:hover:border-primary;
+  }
+  :where(.date) {
+    @apply tw:h-13 tw:border-border tw:text-foreground tw:justify-start tw:gap-3 tw:aria-invalid:border-error;
+  }
+  :where(.date svg) {
+    @apply tw:size-5 tw:text-primary;
+  }
+  :where(.date:hover svg) {
+    @apply tw:text-primary-foreground;
+  }
+  :where(.submit) {
+    @apply tw:h-13 tw:text-base tw:font-bold tw:mt-1 tw:md:mt-7;
+  }
+}

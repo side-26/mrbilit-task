@@ -1,3 +1,3 @@
 # features
 
-Features may depend on lib only. Check import direction before integration.
+Features depend on lib and external packages only. Expose validated options and hooks to pages. Run feature tests.

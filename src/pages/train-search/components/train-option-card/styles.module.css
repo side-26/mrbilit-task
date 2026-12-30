@@ -1,0 +1,27 @@
+@reference "../../../../assets/styles/tailwind.config.css";
+@layer components.variants {
+  :where(.ticket) {
+    @apply tw:grid tw:items-start tw:grid-cols-2 tw:gap-4 tw:border tw:border-border tw:wrap-anywhere tw:md:grid-cols-[1fr_auto_1fr_minmax(8rem,auto)] tw:md:items-center tw:md:gap-6;
+  }
+  :where(.name) {
+    @apply tw:col-span-2 tw:flex tw:items-center tw:gap-3 tw:border-b tw:border-border tw:pb-3 tw:md:col-span-1 tw:md:border-0 tw:md:pb-0;
+  }
+  :where(.name svg) {
+    @apply tw:shrink-0 tw:text-primary;
+  }
+  :where(.cell) {
+    @apply tw:grid tw:gap-1 tw:min-w-0;
+  }
+  :where(.ticket span) {
+    @apply tw:text-sm tw:text-muted-foreground;
+  }
+  :where(.cell time) {
+    @apply tw:font-bold tw:text-lg tw:justify-self-start;
+  }
+  :where(.price) {
+    @apply tw:col-span-2 tw:border-t tw:border-dashed tw:border-border tw:pt-3 tw:flex tw:items-center tw:justify-between tw:gap-2 tw:md:col-span-1 tw:md:grid tw:md:text-end tw:md:border-t-0 tw:md:border-s tw:md:ps-6 tw:md:pt-0;
+  }
+  :where(.price bdi) {
+    @apply tw:text-lg tw:font-extrabold tw:text-primary tw:md:text-xl;
+  }
+}

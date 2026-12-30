@@ -1,0 +1,15 @@
+@reference "../../../../assets/styles/tailwind.config.css";
+@layer components.variants {
+  :where(.root) {
+    @apply tw:flex tw:flex-col tw:sm:flex-row tw:sm:flex-wrap tw:items-center tw:gap-3 tw:text-sm;
+  }
+  :where(.root label) {
+    @apply tw:w-full tw:sm:w-auto tw:min-h-11 tw:cursor-pointer tw:bg-card tw:rounded-xl tw:border tw:border-border tw:inline-flex tw:gap-2 tw:items-center tw:px-3 tw:has-checked:border-primary tw:has-checked:bg-accent tw:has-checked:text-accent-foreground tw:hover:border-primary;
+  }
+  :where(.root input) {
+    @apply tw:size-4 tw:accent-primary;
+  }
+  :where(.root svg) {
+    @apply tw:text-primary;
+  }
+}

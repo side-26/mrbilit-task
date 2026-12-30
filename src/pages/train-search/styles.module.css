@@ -1,33 +1,39 @@
-@reference "../../styles/tailwind.config.css";
-@layer components.base {
+@reference "../../assets/styles/tailwind.config.css";
+@layer components.variants {
   :where(.bar) {
-    @apply tw:bg-card tw:border-b tw:border-border;
+    @apply tw:bg-card;
   }
   :where(.row) {
-    @apply tw:mx-auto tw:max-w-6xl tw:flex tw:items-center tw:gap-4 tw:px-4 tw:h-18 tw:md:px-8 tw:md:h-20;
+    @apply tw:max-w-6xl tw:mx-auto tw:flex tw:justify-between tw:items-center tw:h-16 tw:px-4 tw:md:px-8 tw:md:h-19;
   }
   :where(.row strong) {
-    @apply tw:font-extrabold tw:text-xl tw:text-primary;
+    @apply tw:flex tw:items-center tw:gap-2 tw:font-extrabold tw:text-primary tw:text-xl tw:md:text-2xl;
   }
-  :where(.row time) {
-    @apply tw:ms-auto tw:text-muted-foreground tw:text-sm;
+  :where(.row img) {
+    @apply tw:size-8 tw:md:size-10;
   }
-  :where(.main) {
-    @apply tw:mx-auto tw:max-w-6xl tw:px-4 tw:pt-6 tw:md:px-8 tw:md:pt-12 tw:lg:pt-16;
+  :where(.row span) {
+    @apply tw:flex tw:items-center tw:gap-2 tw:text-muted-foreground tw:text-xs tw:md:text-sm;
+  }
+  :where(.row svg) {
+    @apply tw:text-primary;
   }
   :where(.hero) {
-    @apply tw:flex tw:flex-col-reverse tw:gap-6 tw:items-start tw:bg-primary-active tw:text-primary-foreground tw:p-6 tw:rounded-3xl tw:md:flex-row tw:md:items-center tw:md:justify-between tw:md:p-12 tw:lg:p-16;
+    @apply tw:relative tw:isolate tw:overflow-hidden tw:h-64 tw:sm:h-72 tw:md:h-80 tw:lg:h-92 tw:xl:h-100 tw:bg-accent;
   }
-  :where(.hero h1) {
-    @apply tw:text-3xl tw:font-extrabold tw:my-4 tw:md:text-4xl tw:lg:text-5xl;
+  :where(.hero img) {
+    @apply tw:absolute tw:-z-10 tw:size-full tw:object-cover tw:object-[26%_50%] tw:sm:object-[24%_45%] tw:md:object-[30%_42%] tw:lg:object-[50%_44%] tw:2xl:object-[50%_53%];
   }
-  :where(.hero p) {
-    @apply tw:leading-8;
+  :where(.copy) {
+    @apply tw:mx-auto tw:max-w-6xl tw:px-4 tw:pt-6 tw:sm:pt-9 tw:md:px-8 tw:md:pt-18 tw:lg:pt-22 tw:xl:pt-24;
   }
-  :where(.train) {
-    @apply tw:size-24 tw:md:size-40 tw:lg:size-48 tw:text-primary-foreground;
+  :where(.copy h1) {
+    @apply tw:text-2xl tw:font-extrabold tw:text-accent-foreground tw:sm:text-3xl tw:md:text-4xl tw:lg:text-5xl;
   }
-  :where(.label) {
-    @apply tw:flex tw:gap-2 tw:items-center tw:text-warning tw:text-sm;
+  :where(.copy p) {
+    @apply tw:mt-3 tw:text-sm tw:font-medium tw:text-foreground tw:md:text-base tw:lg:text-lg;
+  }
+  :where(.body) {
+    @apply tw:isolate tw:max-w-6xl tw:mx-auto tw:px-4 tw:md:px-8 tw:-mt-9 tw:md:-mt-14 tw:lg:-mt-20 tw:pb-12;
   }
 }
