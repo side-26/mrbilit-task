@@ -21,7 +21,7 @@
   :where(.price) {
     @apply tw:col-span-2 tw:border-t tw:border-dashed tw:border-border tw:pt-3 tw:flex tw:items-center tw:justify-between tw:gap-2 tw:md:col-span-1 tw:md:grid tw:md:text-end tw:md:border-t-0 tw:md:border-s tw:md:ps-6 tw:md:pt-0;
   }
-  :where(.price bdi) {
+  :where(.amount) {
     @apply tw:text-lg tw:font-extrabold tw:text-primary tw:md:text-xl;
   }
 }

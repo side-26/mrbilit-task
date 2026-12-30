@@ -1,0 +1,6 @@
+@reference "../../../assets/styles/tailwind.config.css";
+@layer components.base {
+  :where(.root) {
+    @apply tw:tabular-nums;
+  }
+}

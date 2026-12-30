@@ -2,7 +2,7 @@ import styles from './styles.module.css';
 import { TrainFront } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import type { TrainOption } from '@/features/trains/trains.types';
-const priceFormatter = new Intl.NumberFormat('fa-IR', { maximumSignificantDigits: 21 });
+import { Price } from '@/components/ui/price';
 export function TrainOptionCard({ option }: { option: TrainOption }) {
   return (
     <Card className={styles.ticket}>
@@ -22,7 +22,7 @@ export function TrainOptionCard({ option }: { option: TrainOption }) {
       </div>
       <div className={styles.price}>
         <span>قیمت</span>
-        <bdi>{priceFormatter.format(option.price)}</bdi>
+        <Price price={option.price} className={styles.amount} />
       </div>
     </Card>
   );
