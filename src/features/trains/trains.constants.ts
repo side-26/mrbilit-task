@@ -1,3 +1,5 @@
+import type { FilterCodec, FilterConfig } from '@/hooks';
+import type { TrainResultControls } from './trains.types';
 import { newDate } from 'date-fns-jalali';
 import { serializeDate } from '@/lib/date';
 
@@ -32,3 +34,16 @@ export const defaultRoute = {
 export function cityName(code: number) {
   return CITIES.find((city) => city.code === code)?.label;
 }
+
+function flag(queryKey: string, active: string): FilterCodec<boolean> {
+  return {
+    queryKey,
+    defaultValue: false,
+    decode: (values) => values.length === 1 && values[0] === active,
+    encode: (value) => (value ? [active] : []),
+  };
+}
+export const TRAIN_RESULT_FILTERS = {
+  afterNoonOnly: flag('afterNoon', '1'),
+  sortByPrice: flag('sort', 'price-asc'),
+} satisfies FilterConfig<TrainResultControls>;

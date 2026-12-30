@@ -6,15 +6,21 @@ import { Card } from '@/components/ui/card';
 import { FormField } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
 import { DatePicker } from '@/components/ui/date-picker';
-import { ALLOWED_TRAIN_DATES, CITIES, defaultRoute } from '@/features/trains/trains.constants';
+import { ALLOWED_TRAIN_DATES, CITIES } from '@/features/trains/trains.constants';
 import { trainSearchSchema } from '@/features/trains/trains.validation';
 import type { TrainSearchParams } from '@/features/trains/trains.types';
-export function SearchForm({ submit }: { submit: (route: TrainSearchParams) => void }) {
+export function SearchForm({
+  submit,
+  route,
+}: {
+  route: TrainSearchParams;
+  submit: (route: TrainSearchParams) => void;
+}) {
   return (
     <Card className={styles.panel}>
       <Form
         validationSchema={trainSearchSchema}
-        options={{ defaultValues: defaultRoute }}
+        options={{ defaultValues: route, values: route }}
         handleSubmit={submit}
         className={styles.fields}
         aria-label="جستجوی قطار"

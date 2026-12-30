@@ -26,6 +26,7 @@ function train(time: string, classes = [price]) {
 const request = vi.fn<typeof fetch>();
 afterEach(() => {
   cleanup();
+  history.replaceState(null, '', '/');
   request.mockReset();
   vi.unstubAllGlobals();
 });
@@ -109,4 +110,52 @@ it('remains editable while busy and retries the submitted route after a failure'
   await waitFor(() => expect(screen.getByText(/ظرفیت خالی/)).toBeVisible());
   expect(request.mock.calls[2][0]).toBe(request.mock.calls[1][0]);
   expect(destination).toHaveValue('21');
+});
+
+it('restores preferences from history and keeps the submitted results local', async () => {
+  history.replaceState(null, '', '/?other=1&afterNoon=1&sort=price-asc#results');
+  const { user, submit } = mount();
+  expect(request).not.toHaveBeenCalled();
+  const trains = ['13:00:00', '11:59:00', '12:00:00'].map((time, i) =>
+    train(time, [{ ...price, price: 30 - i }]),
+  );
+  request
+    .mockResolvedValueOnce(Response.json({ trains }))
+    .mockResolvedValueOnce(Response.json({ trains: [train('09:00:00')] }));
+  await user.click(submit);
+  const times = () =>
+    screen.queryAllByRole('listitem').map((row) => row.querySelector('time')?.dateTime);
+  await screen.findByText('12:00');
+  expect(times()).toEqual(['12:00', '13:00']);
+  await user.click(screen.getByText('حذف همه فیلترها'));
+  expect(location.search + location.hash).toBe(
+    `?other=1&from=${defaultRoute.from}&to=${defaultRoute.to}&date=${defaultRoute.date}#results`,
+  );
+  expect(times()).toHaveLength(3);
+  history.back();
+  await waitFor(() => expect(times()).toEqual(['12:00', '13:00']));
+  history.forward();
+  await waitFor(() => expect(times()).toHaveLength(3));
+  expect(request).toHaveBeenCalledOnce();
+  await user.click(screen.getByText(/حرکت از ساعت/));
+  await user.click(submit);
+  await user.click(await screen.findByText('حذف فیلتر ساعت'));
+  expect(times()).toEqual(['09:00']);
+  expect(request).toHaveBeenCalledTimes(2);
+});
+
+it('publishes the search only on valid submit and restores a shared route without fetching', async () => {
+  history.replaceState(null, '', '/?from=1&to=21&date=2026-11-19&sort=price-asc#results');
+  const { user, destination, submit } = mount();
+  expect(destination).toHaveValue('21');
+  expect(request).not.toHaveBeenCalled();
+  await user.selectOptions(destination, '255');
+  expect(new URLSearchParams(location.search).get('to')).toBe('21');
+  request.mockResolvedValueOnce(Response.json({ trains: [] }));
+  await user.click(submit);
+  await waitFor(() => expect(new URLSearchParams(location.search).get('to')).toBe('255'));
+  expect(location.search).toContain('sort=price-asc');
+  expect(location.search).toContain('date=2026-11-19');
+  expect(location.hash).toBe('#results');
+  expect(request).toHaveBeenCalledOnce();
 });

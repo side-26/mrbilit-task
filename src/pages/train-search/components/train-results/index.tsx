@@ -59,17 +59,18 @@ export function TrainResults({ state }: { state: TrainSearchState }) {
           </Empty>
         ) : (
           <>
-            <ResultControls controls={state.controls} onChange={state.setControls} />
+            <ResultControls
+              controls={state.controls}
+              onChange={state.setFilter}
+              onReset={state.resetFilters}
+            />
             {state.options.length === 0 ? (
               <Empty>
                 <Sun aria-hidden />
                 <EmptyTitle>
                   <output>از ساعت ۱۲ به بعد قطاری پیدا نشد.</output>
                 </EmptyTitle>
-                <Button
-                  variant="outlined"
-                  onClick={() => state.setControls({ ...state.controls, afterNoonOnly: false })}
-                >
+                <Button variant="outlined" onClick={() => state.resetFilter('afterNoonOnly')}>
                   حذف فیلتر ساعت
                 </Button>
               </Empty>

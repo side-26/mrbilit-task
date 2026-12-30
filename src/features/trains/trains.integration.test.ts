@@ -28,6 +28,7 @@ function train(time: string, classes = [price]) {
 
 afterEach(() => {
   cleanup();
+  history.replaceState(null, '', '/');
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -45,7 +46,7 @@ function useObservedSearch() {
   const state = useTrainSearch();
   return {
     submit: state.submit,
-    setControls: state.setControls,
+    setFilters: state.setFilters,
     phase: state.phase,
     submitted: 'submitted' in state ? state.submitted : undefined,
     options: state.phase === 'success' ? state.options : undefined,
@@ -92,7 +93,7 @@ it('starts only on submit and toggles locally without requests', async () => {
   const prepared = result.current.prepared;
   for (const sortByPrice of [true, false])
     for (const afterNoonOnly of [true, false]) {
-      act(() => result.current.setControls({ sortByPrice, afterNoonOnly }));
+      act(() => result.current.setFilters({ sortByPrice, afterNoonOnly }));
       expect(result.current.prepared).toBe(prepared);
       expect(result.current.options).toHaveLength(afterNoonOnly ? 1 : 2);
     }
@@ -180,4 +181,23 @@ it('surfaces network and timeout failures', async () => {
   } finally {
     vi.useRealTimers();
   }
+});
+
+it('uses navigation during loading without replacing the active query', async () => {
+  history.replaceState(null, '', '/?afterNoon=1&afterNoon=1&sort=unsupported');
+  const { result, requests, submit } = setup();
+  submit();
+  act(() => {
+    history.replaceState(null, '', '/?afterNoon=1&sort=price-asc');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+  expect(requests[0].signal.aborted).toBe(false);
+  requests[0].response.resolve(Response.json({ trains: [train('10:00:00'), train('12:00:00')] }));
+  await waitFor(() => expect(result.current.options).toHaveLength(1));
+  act(() => {
+    history.replaceState(null, '', '/?afterNoon=1&afterNoon=1&sort=unsupported');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+  expect(result.current.options).toBe(result.current.prepared?.all);
+  expect(requests).toHaveLength(1);
 });

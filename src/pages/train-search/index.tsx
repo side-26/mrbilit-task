@@ -30,7 +30,7 @@ export function TrainSearch() {
           </div>
         </div>
         <div className={styles.body}>
-          <SearchForm submit={state.submit} />
+          <SearchForm route={state.formRoute} submit={state.submit} />
           <TrainResults state={state} />
         </div>
       </main>

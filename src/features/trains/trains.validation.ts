@@ -1,3 +1,6 @@
+import type { FilterConfig, FilterCodec } from '@/hooks';
+import type { TrainSearchParams } from './trains.types';
+
 import { z } from 'zod';
 import { ALLOWED_TRAIN_DATES, cityName, TRAIN_SELL_TYPE } from './trains.constants';
 const city = z
@@ -46,3 +49,21 @@ export const trainSearchResponseSchema = z.object({
     }),
   ),
 });
+
+function searchField<T extends string | number>(
+  queryKey: string,
+  schema: z.ZodType<T>,
+): FilterCodec<T | null> {
+  return {
+    queryKey,
+    defaultValue: null,
+    decode: (values) => (values.length === 1 ? schema.parse(values[0]) : null),
+    encode: (value) => (value === null ? [] : [String(value)]),
+  };
+}
+const cityParam = z.string().regex(/^\d+$/).transform(Number).pipe(city);
+export const TRAIN_SEARCH_FILTERS = {
+  from: searchField('from', cityParam),
+  to: searchField('to', cityParam),
+  date: searchField('date', trainSearchSchema.shape.date),
+} satisfies FilterConfig<{ [K in keyof TrainSearchParams]: TrainSearchParams[K] | null }>;

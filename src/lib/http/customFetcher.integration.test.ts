@@ -1,5 +1,5 @@
 import { afterEach, it, expect, vi } from 'vitest';
-vi.stubEnv('VITE_API_BASE_URL', 'https://train.staging.mrbilit.com/api/');
+vi.stubEnv('VITE_API_BASE_URL', 'https://train.dev.mrbilit.com/api/');
 const { customFetcher } = await import('./customFetcher');
 const request = vi.fn<typeof fetch>();
 function respond(data: unknown, status = 200) {
@@ -33,7 +33,7 @@ it('uses the same canonical URL with either signature', async () => {
     }),
   ).toEqual({ isSuccess: true, message: null, data: [] });
   const url =
-    'https://train.staging.mrbilit.com/api/GetAvailable/v2?date=2026-11-19&disableCache=true&from=1&to=191';
+    'https://train.dev.mrbilit.com/api/GetAvailable/v2?date=2026-11-19&disableCache=true&from=1&to=191';
   expect(request.mock.calls.map((c) => c[0])).toEqual([url, url]);
   expect(request.mock.calls[0][1]).toMatchObject({ method: 'GET', cache: 'no-store' });
   expect([...new Headers(request.mock.calls[0][1]?.headers)]).toEqual([]);
@@ -44,7 +44,7 @@ it('uses the same canonical URL with either signature', async () => {
     }),
   ).toMatchObject({ data: { result: [1], pagination: { size: 1 } } });
   expect(request.mock.calls[2][0]).toBe(
-    'https://train.staging.mrbilit.com/api/x/v3?a=%D8%AA%D9%87%D8%B1%D8%A7%D9%86+%2B&a=0&a=false&a=',
+    'https://train.dev.mrbilit.com/api/x/v3?a=%D8%AA%D9%87%D8%B1%D8%A7%D9%86+%2B&a=0&a=false&a=',
   );
 });
 it.each(['//x', '../a', '/%2e%2e', 'https://x', 'x?y', 'x#y', 'x/v2', 'x\\y', ''])(
